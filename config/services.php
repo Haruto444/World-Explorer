@@ -34,5 +34,7 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-
+    'rest_countries' => [
+    'key' => env('REST_COUNTRIES_API_KEY'),
+    ],
 ];
