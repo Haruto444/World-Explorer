@@ -15,34 +15,44 @@ class CountryController extends Controller
         $this->countryService = $countryService;
     }
 
-    
-public function index(Request $request)
-{
-    $page = max(1, (int) $request->query('page', 1));
+    public function index(Request $request)
+    {
+        $page = max(1, (int) $request->query('page', 1));
 
-    $perPage = 25;
-    $offset = ($page - 1) * $perPage;
+        $perPage = 25;
+        $offset = ($page - 1) * $perPage;
 
-    $result = $this->countryService->getAllCountries(
-        $offset,
-        $perPage
-    );
+        // Start measuring
+        $startTime = microtime(true);
 
-    $countries = $result['countries'];
+        // Fetch countries only once
+        $result = $this->countryService->getAllCountries(
+            $offset,
+            $perPage
+        );
 
-    $total = 254;
+        // Stop measuring
+        $endTime = microtime(true);
 
-    return Inertia::render('Countries/Index', [
-        'countries' => $countries,
+        $serviceTime = ($endTime - $startTime) * 1000;
 
-        'pagination' => [
-            'current_page' => $page,
-            'per_page' => $perPage,
-            'total' => $total,
-            'last_page' => (int) ceil($total / $perPage),
-        ],
-    ]);
+        \Log::info('Country Service Performance', [
+            'page' => $page,
+            'service_time_ms' => round($serviceTime, 3),
+        ]);
+
+        $countries = $result['countries'];
+        $total = $result['meta']['total'] ?? 0;
+
+        return Inertia::render('Countries/Index', [
+            'countries' => $countries,
+
+            'pagination' => [
+                'current_page' => $page,
+                'per_page' => $perPage,
+                'total' => $total,
+                'last_page' => (int) ceil($total / $perPage),
+            ],
+        ]);
+    }
 }
-}
-
-
