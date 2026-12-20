@@ -20,7 +20,7 @@ class FavoriteController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        return Inertia::render('favorites/index', [
+            return Inertia::render('Favorites/Index', [
             'favorites' => $favorites,
         ]);
     }
