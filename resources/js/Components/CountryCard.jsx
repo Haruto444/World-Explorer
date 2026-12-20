@@ -22,7 +22,7 @@ function Flag({ country }) {
     // Shown when the image is missing or cannot load (for example, offline).
     return (
         <span className="text-6xl" role="img" aria-label={`Flag of ${name}`}>
-            {country.flag?.emoji || '🏳️'}
+            {country.flag?.emoji || '🌍'}
         </span>
     );
 }

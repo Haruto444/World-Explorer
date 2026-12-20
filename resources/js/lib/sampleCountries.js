@@ -1,9 +1,3 @@
-/**
- * Sample countries for building the UI while the REST Countries API key is
- * not working. Populations are rounded and for layout testing only.
- * Index.jsx uses these only under `npm run dev`, and only when the API
- * returned nothing. They never appear in a production build.
- */
 const c = (name, code, capital, population, region, emoji) => ({
     names: { common: name },
     codes: { alpha_2: code },
