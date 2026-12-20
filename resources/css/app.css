@@ -3,7 +3,56 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/*
+ * World Explorer palette
+ * ink    #0D1B2A  main text, header, primary buttons
+ * deep   #1B263B  hover on dark surfaces
+ * steel  #415A77  secondary text, links
+ * sage   #778D7A  soft highlights
+ * sand   #D4C4A8  borders, intro band, accents
+ * cream  #F4F1DE  page background
+ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-ink: #0D1B2A;
+    --color-deep: #1B263B;
+    --color-steel: #415A77;
+    --color-sage: #778D7A;
+    --color-sand: #D4C4A8;
+    --color-cream: #F4F1DE;
+
+    --font-sans: 'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+}
+
+@layer base {
+    html {
+        background-color: var(--color-cream);
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-cream);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-steel);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
 }
