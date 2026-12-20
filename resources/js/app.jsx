@@ -1,4 +1,3 @@
-
 import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 
@@ -15,6 +14,11 @@ createInertiaApp({
         }
 
         return page.default;
+    },
+
+    // Thin progress bar at the top while a page loads, in the palette's sage.
+    progress: {
+        color: '#778D7A',
     },
 
     setup({ el, App, props }) {
