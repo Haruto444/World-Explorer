@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect, useRef } from 'react';
 import { router, usePage } from '@inertiajs/react';
 
 const SAMPLE_COUNTRIES = [
@@ -29,9 +29,39 @@ function normalizeCountry(country) {
     };
 }
 
-export default function Index({ countries = [], pagination = {} }) {
-    const [search, setSearch] = useState('');
-    const [activeRegion, setActiveRegion] = useState('All');
+export default function Index({ countries = [], pagination = {}, filters = {} }) {
+    const [search, setSearch] = useState(filters.search || '');
+    const [activeRegion, setActiveRegion] = useState(filters.region || 'All');
+    const isFirstRender = useRef(true);
+
+    // Keep the input controls in sync when the user navigates Back/Forward.
+    useEffect(() => {
+        setSearch(filters.search || '');
+        setActiveRegion(filters.region || 'All');
+    }, [filters.search, filters.region]);
+
+    // Search on the server after the user pauses typing.
+    // Skipping the first render avoids sending an unnecessary request on page load.
+    useEffect(() => {
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+            return;
+        }
+
+        const timeout = setTimeout(() => {
+            router.get('/countries', {
+                search: search.trim(),
+                region: activeRegion,
+                page: 1,
+            }, {
+                preserveState: true,
+                preserveScroll: true,
+                replace: true,
+            });
+        }, 400);
+
+        return () => clearTimeout(timeout);
+    }, [search, activeRegion]);
 
     // `auth` and `favoriteIds` are shared by HandleInertiaRequests (see INSTALL.md).
     const { auth, favoriteIds = {} } = usePage().props;
@@ -76,30 +106,35 @@ export default function Index({ countries = [], pagination = {} }) {
         );
     };
 
-    // Show sample cards while the API is unavailable or returns an empty list.
     const hasApiCountries = Array.isArray(countries) && countries.length > 0;
+    const hasActiveFilters = search.trim() !== '' || activeRegion !== 'All';
+    const isPreviewMode = !hasApiCountries && !hasActiveFilters;
+
+    // Only show sample cards on an unfiltered preview page.
+    // If a real API search returns zero matches, show the empty-results message.
     const displayedCountries = useMemo(
-        () => (hasApiCountries ? countries.map(normalizeCountry) : SAMPLE_COUNTRIES),
-        [hasApiCountries, countries]
+        () => (hasApiCountries ? countries.map(normalizeCountry) : isPreviewMode ? SAMPLE_COUNTRIES : []),
+        [hasApiCountries, countries, isPreviewMode]
     );
 
     const regions = ['All', 'Africa', 'Americas', 'Asia', 'Europe', 'Oceania'];
-
-    const filteredCountries = displayedCountries.filter((country) => {
-        const matchesSearch =
-            country.name.toLowerCase().includes(search.toLowerCase()) ||
-            country.capital.toLowerCase().includes(search.toLowerCase());
-        const matchesRegion = activeRegion === 'All' || country.region === activeRegion;
-        return matchesSearch && matchesRegion;
-    });
+    const filteredCountries = displayedCountries;
+    const totalCountryCount = hasApiCountries
+        ? Number(pagination?.total ?? displayedCountries.length)
+        : displayedCountries.length;
 
     const goToPage = (page) => {
-        if (!hasApiCountries || !pagination?.last_page) return;
-        router.get('/countries', { page }, {
-            preserveScroll: false,
-            preserveState: false,
-        });
-    };
+    if (!hasApiCountries || !pagination?.last_page) return;
+
+    router.get('/countries', {
+        search,
+        region: activeRegion,
+        page,
+    }, {
+        preserveScroll: false,
+        preserveState: false,
+    });
+};
 
     const formatPopulation = (population) =>
         population ? population.toLocaleString() : 'Not available';
@@ -149,7 +184,7 @@ export default function Index({ countries = [], pagination = {} }) {
                     </div>
                     <div className="rounded-2xl border border-[#D4C4A8] bg-[#FBF9F0] px-5 py-4">
                         <p className="text-xs uppercase tracking-widest text-[#415A77]">Countries to explore</p>
-                        <p className="mt-1 text-3xl font-bold">{displayedCountries.length}</p>
+                        <p className="mt-1 text-3xl font-bold">{totalCountryCount}</p>
                     </div>
                 </div>
             </section>
@@ -201,7 +236,9 @@ export default function Index({ countries = [], pagination = {} }) {
                     <div className="mt-8 flex items-center justify-between border-b border-[#D4C4A8] pb-4">
                         <h3 className="font-semibold text-[#0D1B2A]">Countries</h3>
                         <p className="text-xs text-[#415A77]">
-                            Showing {filteredCountries.length} {filteredCountries.length === 1 ? 'result' : 'results'}
+                            Showing {filteredCountries.length}
+                            {hasApiCountries ? ` of ${totalCountryCount}` : ''}
+                            {' '}{filteredCountries.length === 1 ? 'result' : 'results'}
                         </p>
                     </div>
 
@@ -303,7 +340,7 @@ export default function Index({ countries = [], pagination = {} }) {
                         </div>
                     )}
                 </div>
-                {!hasApiCountries && (
+                {isPreviewMode && (
                     <p className="mt-4 text-center text-xs text-[#415A77]">
                         Preview mode: sample country data is displayed until the API is connected.
                     </p>

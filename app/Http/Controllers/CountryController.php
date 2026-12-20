@@ -22,22 +22,30 @@ class CountryController extends Controller
         $perPage = 25;
         $offset = ($page - 1) * $perPage;
 
-        // Start measuring
+        // Get search and region filters from the URL.
+        $search = trim($request->query('search', ''));
+        $region = $request->query('region', 'All');
+
+        // Prevent excessively long search queries.
+        $search = mb_substr($search, 0, 100);
+
+        // Measure service execution time.
         $startTime = microtime(true);
 
-        // Fetch countries only once
         $result = $this->countryService->getAllCountries(
             $offset,
-            $perPage
+            $perPage,
+            $search,
+            $region
         );
 
-        // Stop measuring
         $endTime = microtime(true);
-
         $serviceTime = ($endTime - $startTime) * 1000;
 
         \Log::info('Country Service Performance', [
             'page' => $page,
+            'search' => $search,
+            'region' => $region,
             'service_time_ms' => round($serviceTime, 3),
         ]);
 
@@ -52,6 +60,11 @@ class CountryController extends Controller
                 'per_page' => $perPage,
                 'total' => $total,
                 'last_page' => (int) ceil($total / $perPage),
+            ],
+
+            'filters' => [
+                'search' => $search,
+                'region' => $region,
             ],
         ]);
     }

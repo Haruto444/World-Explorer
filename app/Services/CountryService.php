@@ -7,24 +7,43 @@ use Illuminate\Support\Facades\Cache;
 
 class CountryService
 {
-    public function getAllCountries($offset = 0, $limit = 25)
+    public function getAllCountries($offset = 0, $limit = 25, $search = '', $region = 'All')
     {
-        $cacheKey = "countries.page.{$offset}.{$limit}";
-        $fallbackKey = "countries.fallback.{$offset}.{$limit}";
+        $search = trim($search);
+
+        // Include search and region in the cache key.
+        $cacheKey = 'countries.' . md5(json_encode([
+            'offset' => $offset,
+            'limit' => $limit,
+            'search' => $search,
+            'region' => $region,
+        ]));
+
+        $fallbackKey = $cacheKey . '.fallback';
 
         try {
             $result = Cache::remember(
                 $cacheKey,
                 3600,
-                function () use ($offset, $limit, $fallbackKey) {
+                function () use ($offset, $limit, $search, $region, $fallbackKey) {
+
+                    $params = [
+                        'limit' => $limit,
+                        'offset' => $offset,
+                        'response_fields' => 'names.common,codes.alpha_2,flag.url_png,flag.emoji,flag.description,capitals,population,region',
+                    ];
+
+                    if ($search !== '') {
+                        $params['q'] = $search;
+                    }
+
+                    if ($region !== '' && $region !== 'All') {
+                        $params['region'] = $region;
+                    }
 
                     $response = Http::timeout(20)
                         ->withToken(config('services.rest_countries.key'))
-                        ->get('https://api.restcountries.com/countries/v5', [
-                            'limit' => $limit,
-                            'offset' => $offset,
-                            'response_fields' => 'names.common,codes.alpha_2,flag.url_png,flag.emoji,flag.description,capitals,population,region',
-                        ]);
+                        ->get('https://api.restcountries.com/countries/v5', $params);
 
                     $response->throw();
 
@@ -33,7 +52,7 @@ class CountryService
                         'meta' => $response->json('data.meta', []),
                     ];
 
-                    // Save the latest successful response for fallback.
+                    // Save successful results for fallback.
                     Cache::put($fallbackKey, $data, 86400);
 
                     return $data;
@@ -44,7 +63,6 @@ class CountryService
 
         } catch (\Throwable $e) {
 
-            // Use the previous successful response if the API fails.
             return Cache::get($fallbackKey, [
                 'countries' => [],
                 'meta' => [],
