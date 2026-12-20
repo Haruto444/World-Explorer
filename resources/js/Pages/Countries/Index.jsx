@@ -105,77 +105,77 @@ export default function Index({ countries = [], pagination = {} }) {
         population ? population.toLocaleString() : 'Not available';
 
     return (
-        <main className="min-h-screen bg-[#0D1B2A] text-[#F4F1DE]">
-            <header className="border-b border-[#415A77]/40 bg-[#0D1B2A]/95">
+        <main className="min-h-screen bg-[#F4F1DE] text-[#0D1B2A]">
+            <header className="border-b border-[#D4C4A8] bg-[#F4F1DE]/95">
                 <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-                    <a href="/countries" className="text-lg font-extrabold tracking-[0.18em] text-[#F4F1DE]">
-                        WORLD<span className="text-[#778D7A]">.</span>EXPLORER
+                    <a href="/countries" className="text-lg font-extrabold tracking-[0.18em] text-[#0D1B2A]">
+                        WORLD<span className="text-[#5B7260]">.</span>EXPLORER
                     </a>
-                    <nav className="hidden items-center gap-7 text-sm text-[#D4C4A8] sm:flex">
-                        <a href="/countries" className="transition hover:text-[#F4F1DE]">Countries</a>
-                        <a href="#discover" className="transition hover:text-[#F4F1DE]">Discover</a>
-                        <a href="/favorites" className="transition hover:text-[#F4F1DE]">Favorites</a>
+                    <nav className="hidden items-center gap-7 text-sm text-[#415A77] sm:flex">
+                        <a href="/countries" className="transition hover:text-[#0D1B2A]">Countries</a>
+                        <a href="#discover" className="transition hover:text-[#0D1B2A]">Discover</a>
+                        <a href="/favorites" className="transition hover:text-[#0D1B2A]">Favorites</a>
                         {isLoggedIn ? (
                             <button
                                 type="button"
                                 onClick={() => router.post('/logout')}
-                                className="transition hover:text-[#F4F1DE]"
+                                className="transition hover:text-[#0D1B2A]"
                             >
                                 Log out
                             </button>
                         ) : (
-                            <a href="/login" className="transition hover:text-[#F4F1DE]">Log in</a>
+                            <a href="/login" className="transition hover:text-[#0D1B2A]">Log in</a>
                         )}
                     </nav>
-                    <span className="rounded-full border border-[#778D7A]/60 px-3 py-1 text-xs font-semibold tracking-wide text-[#D4C4A8]">
+                    <span className="rounded-full border border-[#5B7260]/60 px-3 py-1 text-xs font-semibold tracking-wide text-[#415A77]">
                         EXPLORE THE WORLD
                     </span>
                 </div>
             </header>
 
             <section className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pt-20" id="discover">
-                <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#778D7A]">
+                <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#5B7260]">
                     Your journey starts here
                 </p>
                 <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
                             Discover the world,
-                            <span className="block text-[#D4C4A8]">one country at a time.</span>
+                            <span className="block text-[#415A77]">one country at a time.</span>
                         </h1>
-                        <p className="mt-5 max-w-2xl text-base leading-7 text-[#D4C4A8]/85 sm:text-lg">
+                        <p className="mt-5 max-w-2xl text-base leading-7 text-[#415A77] sm:text-lg">
                             Explore places, learn about cultures, and find inspiration for your next adventure.
                         </p>
                     </div>
-                    <div className="rounded-2xl border border-[#415A77]/50 bg-[#1B263B] px-5 py-4">
-                        <p className="text-xs uppercase tracking-widest text-[#D4C4A8]">Countries to explore</p>
+                    <div className="rounded-2xl border border-[#D4C4A8] bg-[#FBF9F0] px-5 py-4">
+                        <p className="text-xs uppercase tracking-widest text-[#415A77]">Countries to explore</p>
                         <p className="mt-1 text-3xl font-bold">{displayedCountries.length}</p>
                     </div>
                 </div>
             </section>
 
             <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
-                <div className="rounded-3xl border border-[#415A77]/50 bg-[#1B263B] p-5 shadow-2xl shadow-black/10 sm:p-7">
+                <div className="rounded-3xl border border-[#D4C4A8] bg-[#FBF9F0] p-5 shadow-2xl shadow-black/10 sm:p-7">
                     <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                         <div>
                             <h2 className="text-2xl font-bold">Explore countries</h2>
-                            <p className="mt-1 text-sm text-[#D4C4A8]/80">
+                            <p className="mt-1 text-sm text-[#415A77]">
                                 Search by country or capital, or browse by region.
                             </p>
                         </div>
                         <label className="block w-full lg:max-w-sm">
                             <span className="sr-only">Search countries</span>
-                            <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#D4C4A8]">
+                            <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#415A77]">
                                 Search
                             </span>
-                            <div className="flex items-center gap-3 rounded-xl border border-[#415A77] bg-[#0D1B2A] px-4 py-3 focus-within:border-[#778D7A]">
-                                <span aria-hidden="true" className="text-[#778D7A]">⌕</span>
+                            <div className="flex items-center gap-3 rounded-xl border border-[#D4C4A8] bg-[#F4F1DE] px-4 py-3 focus-within:border-[#5B7260]">
+                                <span aria-hidden="true" className="text-[#5B7260]">⌕</span>
                                 <input
                                     type="search"
                                     value={search}
                                     onChange={(event) => setSearch(event.target.value)}
                                     placeholder="Search a country or capital..."
-                                    className="w-full bg-transparent text-sm text-[#F4F1DE] outline-none placeholder:text-[#D4C4A8]/50"
+                                    className="w-full bg-transparent text-sm text-[#0D1B2A] outline-none placeholder:text-[#415A77]/60"
                                 />
                             </div>
                         </label>
@@ -189,8 +189,8 @@ export default function Index({ countries = [], pagination = {} }) {
                                 onClick={() => setActiveRegion(region)}
                                 className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                                     activeRegion === region
-                                        ? 'bg-[#778D7A] text-[#0D1B2A]'
-                                        : 'border border-[#415A77] text-[#D4C4A8] hover:border-[#778D7A] hover:text-[#F4F1DE]'
+                                        ? 'bg-[#5B7260] text-[#F4F1DE]'
+                                        : 'border border-[#D4C4A8] text-[#415A77] hover:border-[#5B7260] hover:text-[#0D1B2A]'
                                 }`}
                             >
                                 {region}
@@ -198,9 +198,9 @@ export default function Index({ countries = [], pagination = {} }) {
                         ))}
                     </div>
 
-                    <div className="mt-8 flex items-center justify-between border-b border-[#415A77]/50 pb-4">
-                        <h3 className="font-semibold text-[#F4F1DE]">Countries</h3>
-                        <p className="text-xs text-[#D4C4A8]/75">
+                    <div className="mt-8 flex items-center justify-between border-b border-[#D4C4A8] pb-4">
+                        <h3 className="font-semibold text-[#0D1B2A]">Countries</h3>
+                        <p className="text-xs text-[#415A77]">
                             Showing {filteredCountries.length} {filteredCountries.length === 1 ? 'result' : 'results'}
                         </p>
                     </div>
@@ -210,9 +210,9 @@ export default function Index({ countries = [], pagination = {} }) {
                             {filteredCountries.map((country) => (
                                 <article
                                     key={country.code || country.name}
-                                    className="group overflow-hidden rounded-2xl border border-[#415A77]/60 bg-[#0D1B2A] transition duration-200 hover:-translate-y-1 hover:border-[#778D7A]"
+                                    className="group overflow-hidden rounded-2xl border border-[#D4C4A8] bg-[#F4F1DE] transition duration-200 hover:-translate-y-1 hover:border-[#5B7260]"
                                 >
-                                    <div className="relative flex h-36 items-center justify-center border-b border-[#415A77]/40 bg-gradient-to-br from-[#1B263B] to-[#415A77]/60">
+                                    <div className="relative flex h-36 items-center justify-center border-b border-[#D4C4A8] bg-gradient-to-br from-[#FBF9F0] to-[#D4C4A8]/70">
                                         <button
                                             type="button"
                                             onClick={() => toggleFavorite(country)}
@@ -222,7 +222,7 @@ export default function Index({ countries = [], pagination = {} }) {
                                                     ? `Remove ${country.name} from favorites`
                                                     : `Add ${country.name} to favorites`
                                             }
-                                            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#415A77] bg-[#0D1B2A]/80 text-lg transition hover:border-[#778D7A] disabled:opacity-60"
+                                            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#D4C4A8] bg-[#F4F1DE]/80 text-lg transition hover:border-[#5B7260] disabled:opacity-60"
                                         >
                                             {favoriteIds[country.code] ? '❤️' : '🤍'}
                                         </button>
@@ -241,21 +241,21 @@ export default function Index({ countries = [], pagination = {} }) {
                                     <div className="p-5">
                                         <div className="flex items-start justify-between gap-3">
                                             <div>
-                                                <h4 className="text-xl font-bold group-hover:text-[#D4C4A8]">{country.name}</h4>
-                                                <p className="mt-1 text-sm text-[#778D7A]">{country.region}</p>
+                                                <h4 className="text-xl font-bold group-hover:text-[#5B7260]">{country.name}</h4>
+                                                <p className="mt-1 text-sm text-[#5B7260]">{country.region}</p>
                                             </div>
-                                            <span className="rounded-lg border border-[#415A77] px-2 py-1 text-xs font-semibold text-[#D4C4A8]">
+                                            <span className="rounded-lg border border-[#D4C4A8] px-2 py-1 text-xs font-semibold text-[#415A77]">
                                                 {country.code}
                                             </span>
                                         </div>
-                                        <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#415A77]/40 pt-4">
+                                        <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#D4C4A8] pt-4">
                                             <div>
-                                                <p className="text-[10px] font-bold uppercase tracking-widest text-[#778D7A]">Capital</p>
-                                                <p className="mt-1 text-sm text-[#F4F1DE]">{country.capital}</p>
+                                                <p className="text-[10px] font-bold uppercase tracking-widest text-[#5B7260]">Capital</p>
+                                                <p className="mt-1 text-sm text-[#0D1B2A]">{country.capital}</p>
                                             </div>
                                             <div>
-                                                <p className="text-[10px] font-bold uppercase tracking-widest text-[#778D7A]">Population</p>
-                                                <p className="mt-1 text-sm text-[#F4F1DE]">{formatPopulation(country.population)}</p>
+                                                <p className="text-[10px] font-bold uppercase tracking-widest text-[#5B7260]">Population</p>
+                                                <p className="mt-1 text-sm text-[#0D1B2A]">{formatPopulation(country.population)}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -263,14 +263,14 @@ export default function Index({ countries = [], pagination = {} }) {
                             ))}
                         </div>
                     ) : (
-                        <div className="mt-8 rounded-2xl border border-dashed border-[#415A77] px-5 py-12 text-center">
+                        <div className="mt-8 rounded-2xl border border-dashed border-[#D4C4A8] px-5 py-12 text-center">
                             <p className="text-3xl">🌍</p>
                             <h4 className="mt-3 text-lg font-semibold">No countries found</h4>
-                            <p className="mt-1 text-sm text-[#D4C4A8]/75">Try another search or choose a different region.</p>
+                            <p className="mt-1 text-sm text-[#415A77]">Try another search or choose a different region.</p>
                             <button
                                 type="button"
                                 onClick={() => { setSearch(''); setActiveRegion('All'); }}
-                                className="mt-5 rounded-full bg-[#778D7A] px-5 py-2 text-sm font-bold text-[#0D1B2A] hover:bg-[#91A493]"
+                                className="mt-5 rounded-full bg-[#5B7260] px-5 py-2 text-sm font-bold text-[#F4F1DE] hover:bg-[#4A5F4E]"
                             >
                                 Clear filters
                             </button>
@@ -278,8 +278,8 @@ export default function Index({ countries = [], pagination = {} }) {
                     )}
 
                     {hasApiCountries && pagination?.last_page > 1 && (
-                        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#415A77]/50 pt-6 sm:flex-row">
-                            <p className="text-sm text-[#D4C4A8]/80">
+                        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#D4C4A8] pt-6 sm:flex-row">
+                            <p className="text-sm text-[#415A77]">
                                 Page {pagination.current_page} of {pagination.last_page}
                             </p>
                             <div className="flex gap-2">
@@ -287,7 +287,7 @@ export default function Index({ countries = [], pagination = {} }) {
                                     type="button"
                                     onClick={() => goToPage(pagination.current_page - 1)}
                                     disabled={pagination.current_page <= 1}
-                                    className="rounded-lg border border-[#415A77] px-4 py-2 text-sm font-semibold text-[#D4C4A8] hover:border-[#778D7A] disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="rounded-lg border border-[#D4C4A8] px-4 py-2 text-sm font-semibold text-[#415A77] hover:border-[#5B7260] disabled:cursor-not-allowed disabled:opacity-40"
                                 >
                                     Previous
                                 </button>
@@ -295,7 +295,7 @@ export default function Index({ countries = [], pagination = {} }) {
                                     type="button"
                                     onClick={() => goToPage(pagination.current_page + 1)}
                                     disabled={pagination.current_page >= pagination.last_page}
-                                    className="rounded-lg bg-[#778D7A] px-4 py-2 text-sm font-bold text-[#0D1B2A] hover:bg-[#91A493] disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="rounded-lg bg-[#5B7260] px-4 py-2 text-sm font-bold text-[#F4F1DE] hover:bg-[#4A5F4E] disabled:cursor-not-allowed disabled:opacity-40"
                                 >
                                     Next
                                 </button>
@@ -304,13 +304,13 @@ export default function Index({ countries = [], pagination = {} }) {
                     )}
                 </div>
                 {!hasApiCountries && (
-                    <p className="mt-4 text-center text-xs text-[#D4C4A8]/60">
+                    <p className="mt-4 text-center text-xs text-[#415A77]">
                         Preview mode: sample country data is displayed until the API is connected.
                     </p>
                 )}
             </section>
 
-            <footer className="border-t border-[#415A77]/40 px-5 py-6 text-center text-xs tracking-wide text-[#D4C4A8]/60">
+            <footer className="border-t border-[#D4C4A8] px-5 py-6 text-center text-xs tracking-wide text-[#415A77]">
                 WORLD EXPLORER · DISCOVER MORE OF OUR WORLD
             </footer>
         </main>
