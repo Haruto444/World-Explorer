@@ -10,4 +10,5 @@ Route::get('/', function () {
 Route::get('/countries', [CountryController::class, 'index'])
     ->name('countries.index');
 
-
+require __DIR__.'/favorites.php';
+require __DIR__.'/auth.php';
